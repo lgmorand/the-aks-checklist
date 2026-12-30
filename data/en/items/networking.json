@@ -45,7 +45,7 @@
     "title": "Choose supported L7 ingress and plan Gateway API migration",
     "priority": "Medium",
     "guid": "b3808b9f-a1cf-4204-ad01-3a923ce474db",
-    "description": "Use a supported ingress or Gateway API implementation for HTTP routing, TLS, and policy. Upstream Ingress NGINX maintenance ended in March 2026; AKS application routing NGINX critical-security-patch support runs through November 2026. Evaluate application routing Gateway API, Application Gateway for Containers, or Istio ingress against feature and support requirements.",
+    "description": "Use a supported ingress or Gateway API implementation for HTTP routing, TLS, and policy. Upstream Ingress NGINX maintenance ended in March 2026; AKS application routing NGINX critical-security-patch support ended in November 2026. Evaluate application routing Gateway API, Application Gateway for Containers, or Istio ingress against feature and support requirements.",
     "documentation": [
       {
         "title": "Choose supported L7 ingress and plan Gateway API migration",
@@ -516,7 +516,6 @@
     ],
     "tags": [
       "all",
-      "networking",
       "network"
     ]
   },
@@ -533,7 +532,6 @@
     ],
     "tags": [
       "all",
-      "networking",
       "network",
       "security"
     ]
@@ -551,7 +549,6 @@
     ],
     "tags": [
       "all",
-      "networking",
       "network",
       "security"
     ]

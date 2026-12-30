@@ -95,7 +95,7 @@
     "title": "Limit access to admin kubeconfig (get-credentials --admin)",
     "priority": "Medium",
     "guid": "a2fe27b2-e287-401a-8352-beedf79b488d",
-    "description": "To limit who can get that Kubernetes configuration (kubeconfig) information and to limit the permissions they then have, you can use Azure role-based access control (Azure RBAC).",
+    "description": "Use Azure role-based access control (Azure RBAC) to limit who can retrieve the cluster's Kubernetes configuration file (kubeconfig), especially admin credentials, and to limit the permissions they then have.",
     "documentation": [
       {
         "title": "Use Azure RBAC to define access to the Kubernetes configuration file",

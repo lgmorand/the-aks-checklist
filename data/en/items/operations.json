@@ -124,7 +124,7 @@
     "tags": [
       "all",
       "resources",
-      "finops"
+      "cost"
     ],
     "optionalFields": {
       "score": {
@@ -192,7 +192,7 @@
     "title": "Improve efficiency with K8S Tools",
     "guid": "fd926057-60e1-4d6c-afc2-0f03b5ab3763",
     "priority": "Medium",
-    "description": "The Kubernetes ecosystem is strengthened by many tools that make operating it easier.  Here's a few",
+    "description": "The Kubernetes ecosystem offers many tools that make clusters easier to operate. The tools listed for this check are common starting points.",
     "tools": [
       {
         "title": "OpenLens",
@@ -325,7 +325,6 @@
     "tags": [
       "all",
       "cost",
-      "finops",
       "monitoring"
     ],
     "optionalFields": {
@@ -349,9 +348,7 @@
       "all",
       "compliance",
       "cost",
-      "finops",
-      "monitoring",
-      "compliance"
+      "monitoring"
     ],
     "optionalFields": {
       "score": {
@@ -439,8 +436,7 @@
     "tags": [
       "all",
       "cost",
-      "operations",
-      "finops"
+      "operations"
     ],
     "optionalFields": {
       "score": {}

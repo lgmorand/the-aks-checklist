@@ -20,13 +20,13 @@
   ],
   "notices": [
     {
-      "title": "Ingress migration is time-sensitive",
-      "text": "Upstream Ingress NGINX maintenance ended in March 2026. AKS application routing NGINX critical-security-patch support runs through November 2026. Plan and test a supported Gateway API migration now.",
+      "title": "Ingress NGINX support has ended",
+      "text": "Upstream Ingress NGINX maintenance ended in March 2026, and AKS application routing NGINX critical-security-patch support ended in November 2026. Migrate remaining controllers to a supported Gateway API implementation now.",
       "url": "https://learn.microsoft.com/en-us/azure/aks/app-routing-nginx-to-gateway-api-migration"
     },
     {
       "title": "Retired is not production-ready",
-      "text": "Replace Azure Linux 2.0, Windows Server 2019, and the retired pod-managed identity add-on. Upgrade Basic Load Balancer and Availability Sets. Migrate kubenet before 31 March 2028.",
+      "text": "Replace Azure Linux 2.0, Windows Server 2019, and the retired pod-managed identity add-on. Upgrade Basic Load Balancer and Availability Sets. Migrate kubenet before 31 March 2028 and Linux Azure NPM before 30 September 2028.",
       "url": "https://learn.microsoft.com/en-us/azure/aks/concepts-network-legacy-cni"
     }
   ]

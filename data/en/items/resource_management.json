@@ -13,7 +13,7 @@
     "tags": [
       "all",
       "operations",
-      "finops"
+      "cost"
     ],
     "optionalFields": {
       "score": {}
@@ -86,7 +86,7 @@
     "tags": [
       "all",
       "resiliency",
-      "resource management",
+      "resources",
       "multi-tenancy"
     ],
     "optionalFields": {
@@ -110,7 +110,7 @@
     "tags": [
       "all",
       "resiliency",
-      "resource management",
+      "resources",
       "multi-tenancy"
     ],
     "optionalFields": {
@@ -131,7 +131,7 @@
     "tags": [
       "all",
       "resiliency",
-      "resource management",
+      "resources",
       "multi-tenancy"
     ],
     "optionalFields": {
@@ -152,7 +152,7 @@
     "tags": [
       "all",
       "resiliency",
-      "resource management"
+      "resources"
     ],
     "optionalFields": {
       "score": {
@@ -175,8 +175,7 @@
     "tags": [
       "all",
       "cost",
-      "finops",
-      "resource management"
+      "resources"
     ],
     "optionalFields": {
       "score": {
@@ -198,8 +197,7 @@
     "tags": [
       "all",
       "cost",
-      "finops",
-      "resource management"
+      "resources"
     ],
     "optionalFields": {
       "score": {
@@ -221,8 +219,7 @@
     "tags": [
       "all",
       "cost",
-      "finops",
-      "resource management"
+      "resources"
     ],
     "optionalFields": {
       "score": {
@@ -244,8 +241,7 @@
     "tags": [
       "all",
       "cost",
-      "finops",
-      "resource management"
+      "resources"
     ],
     "optionalFields": {
       "score": {
@@ -310,8 +306,8 @@
     ],
     "tags": [
       "all",
-      "resource_management",
-      "scale"
+      "resources",
+      "scalability"
     ]
   },
   {
@@ -327,8 +323,8 @@
     ],
     "tags": [
       "all",
-      "resource_management",
-      "scale"
+      "resources",
+      "scalability"
     ]
   }
 ]

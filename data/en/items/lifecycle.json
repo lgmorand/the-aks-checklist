@@ -3,11 +3,15 @@
     "title": "Use a supported and workload-compatible node operating system",
     "guid": "d34f49c0-e964-4465-9211-520479338b13",
     "priority": "Medium",
-    "description": "Select a supported Ubuntu or Azure Linux release after testing drivers, agents, and application dependencies. Azure Linux 2.0 support ended on 30 November 2025 and its node images were removed starting 31 March 2026; migrate to Azure Linux 3.0 or another supported OS.",
+    "description": "Select a supported Ubuntu or Azure Linux release after testing drivers, agents, and application dependencies.     Azure Linux 2.0 support ended on 30 November 2025 and its node images were removed starting 31 October 2026; migrate to Azure Linux 3.0 or another supported OS.",
     "documentation": [
       {
         "title": "Use a supported and workload-compatible node operating system",
         "url": "https://learn.microsoft.com/en-us/azure/azure-linux/aks-support-cycle"
+          },
+          {
+            "title": "Azure Linux 2.0 retirement dates",
+            "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions"
       }
     ],
     "tags": [
@@ -154,13 +158,30 @@
     ]
   },
   {
-    "title": "Complete the Ingress NGINX migration before support ends",
+    "title": "Migrate Linux Azure Network Policy Manager before its retirement",
     "priority": "High",
-    "guid": "8bd95d4e-46d5-4424-a7fe-c43f2ab7933f",
-    "description": "Upstream Ingress NGINX maintenance ended in March 2026, and AKS application routing NGINX critical-security-patch support runs through November 2026. Test a supported Gateway API replacement in parallel, translate annotations and policy, validate TLS and traffic behavior, and plan DNS cutover and rollback.",
+    "guid": "9e99df9a-798d-4f51-85ad-c13bfd2a0912",
+    "description": "AKS support for Azure Network Policy Manager (NPM) on Linux nodes ends on 30 September 2028. Inventory affected clusters, check existing policies for differences under Cilium Network Policy, plan the documented migration, and test allowed and denied traffic before and after it.",
     "documentation": [
       {
-        "title": "Complete the Ingress NGINX migration before support ends",
+        "title": "Migrate from Azure NPM to Cilium Network Policy",
+        "url": "https://learn.microsoft.com/en-us/azure/aks/migrate-from-npm-to-cilium-network-policy"
+      }
+    ],
+    "tags": [
+      "all",
+      "lifecycle",
+      "network"
+    ]
+  },
+  {
+    "title": "Replace unsupported Ingress NGINX",
+    "priority": "High",
+    "guid": "8bd95d4e-46d5-4424-a7fe-c43f2ab7933f",
+    "description": "Upstream Ingress NGINX maintenance ended in March 2026, and AKS application routing NGINX critical-security-patch support ended in November 2026. Treat remaining controllers as unsupported: test a supported Gateway API replacement in parallel, translate annotations and policy, validate TLS and traffic behavior, and plan DNS cutover and rollback.",
+    "documentation": [
+      {
+        "title": "Migrate from application routing Ingress NGINX to Gateway API",
         "url": "https://learn.microsoft.com/en-us/azure/aks/app-routing-nginx-to-gateway-api-migration"
       }
     ],
