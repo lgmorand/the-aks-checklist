@@ -5,9 +5,9 @@
 [![Validation](https://github.com/lgmorand/the-aks-checklist/actions/workflows/build.yml/badge.svg)](https://github.com/lgmorand/the-aks-checklist/actions/workflows/build.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-1754c4)](LICENSE)
 
-An independent, community-maintained production-readiness review for **Azure Kubernetes Service**. The November 2026 edition contains **203 checks across 15 review areas**, grounded in Microsoft documentation and upstream Kubernetes guidance.
+An independent, community-maintained production-readiness review for **Azure Kubernetes Service**. The checklist contains **203 checks across 15 review areas**, grounded in Microsoft documentation and upstream Kubernetes guidance.
 
-**[Open the live checklist](https://lgmorand.github.io/the-aks-checklist/)** · [PDF field guide](src/web/docs/AKS-Checklist.pdf) · [Editable Word guide](output/AKS-Checklist.docx) · [Standalone HTML](output/AKS-Checklist.html)
+**[Open the live checklist](https://lgmorand.github.io/the-aks-checklist/)** · [PDF field guide](https://lgmorand.github.io/the-aks-checklist/docs/AKS-Checklist.pdf) · [Editable Word guide](https://lgmorand.github.io/the-aks-checklist/docs/AKS-Checklist.docx) · [Standalone HTML](https://lgmorand.github.io/the-aks-checklist/docs/AKS-Checklist.html)
 
 ![The redesigned AKS Checklist: deep-blue gradients, review navigation, and a production-readiness dashboard](src/web/img/screenshots/checklist-light.png)
 
@@ -29,7 +29,7 @@ Use the checklist with platform engineers, application owners, cloud architects,
 - Print a complete review report, including guidance and evidence, independently of active screen filters.
 - Switch between light and dark themes with an accessible sun/moon control. The system preference is used until you choose a theme.
 - Read the same guidance in professionally styled HTML, tagged PDF with bookmarks, and an editable Word document with headings, navigation, and review fields.
-- Download [Azure Review Checklist-compatible JSON](src/web/fta/aks_checklist.en.json).
+- Download [Azure Review Checklist-compatible JSON](https://lgmorand.github.io/the-aks-checklist/fta/aks_checklist.en.json).
 
 **Context matters.** Completion is not a security certification, compliance attestation, or application SLA. Identify applicable checks, verify the linked support terms, and record accepted risks. AKS Automatic and Standard have different configuration responsibilities; validate the service-managed defaults as well as workload behavior.
 
@@ -117,19 +117,18 @@ Open `http://127.0.0.1:4173`. Stop the preview with Ctrl+C. On Linux CI, use `np
 | `npm run screenshot` | Capture fresh light/dark README screenshots from the actual local site. Run after `build`. |
 | `npm run preview` | Serve only the static website on loopback; missing resources return 404. |
 
-The review date is explicit metadata, not the build date. A rebuild does not claim the content was researched again.
+The site and offline guides show the edition month and publication date of the build (UTC), so every deployment updates them. `reviewed` in `catalog.json` is separate metadata recording the last full content review; a rebuild does not claim the content was researched again. Generated site files and guides are ignored by Git; the build and deployment workflows recreate them from the JSON source.
 
 ### Generated deliverables
 
 | Deliverable | Location |
 |---|---|
-| Website | [src/web/index.html](src/web/index.html) |
-| Standalone, self-contained HTML | [output/AKS-Checklist.html](output/AKS-Checklist.html) |
-| Editable Word field guide | [output/AKS-Checklist.docx](output/AKS-Checklist.docx) |
-| Tagged PDF field guide | [output/AKS-Checklist.pdf](output/AKS-Checklist.pdf) |
-| Downloadable copies for the website | [src/web/docs/](src/web/docs/) |
-| Azure Review Checklist data | [src/web/fta/aks_checklist.en.json](src/web/fta/aks_checklist.en.json) |
-| Content date, counts, and source SHA-256 | [output/build-manifest.json](output/build-manifest.json) |
+| Website | [Live site](https://lgmorand.github.io/the-aks-checklist/) (`src/web/index.html`, generated locally) |
+| Standalone, self-contained HTML | [Open or download](https://lgmorand.github.io/the-aks-checklist/docs/AKS-Checklist.html) (`output/AKS-Checklist.html`, generated locally) |
+| Editable Word field guide | [Download](https://lgmorand.github.io/the-aks-checklist/docs/AKS-Checklist.docx) (`output/AKS-Checklist.docx`, generated locally) |
+| Tagged PDF field guide | [Download](https://lgmorand.github.io/the-aks-checklist/docs/AKS-Checklist.pdf) (`output/AKS-Checklist.pdf`, generated locally) |
+| Azure Review Checklist data | [Download](https://lgmorand.github.io/the-aks-checklist/fta/aks_checklist.en.json) (`src/web/fta/aks_checklist.en.json`, generated locally) |
+| Content date, counts, and source SHA-256 | `output/build-manifest.json` (generated locally, not committed) |
 | Latest link-audit evidence | [output/link-audit.json](output/link-audit.json) |
 
 PDF and HTML are reading guides; Word includes editable review fields. The website's **Print report** action includes local review metadata and evidence. Downloaded static guides do not contain your browser's assessment.
@@ -144,14 +143,14 @@ Validation evidence for this refresh:
 
 | Exact command | Result |
 |---|---|
-| `npm test` | Passed: 9 source, generation, and review-state regression tests. |
+| `npm test` | Passed: 10 source, generation, and review-state regression tests. |
 | `npm run documents` | Passed: HTML, Word, PDF, FTA data, and site generated successfully. |
 | `npm run test:documents` | Passed: complete check-title coverage, tagged A4 PDF, bookmarks, nonblank pages, Word styles/hyperlinks, and identical published copies. |
 | `npm run test:ui` | Passed: themes, saved state, migration, filters, import/export, print, responsive layouts, downloads, and no-JavaScript guidance. |
 | `npm run check:links` | Passed: 199 unique URLs; 0 failed and 0 blocked. See the timestamped audit report. |
 | `npm audit` | Passed: no known dependency vulnerabilities reported. |
 
-Run these commands after changes; the committed link-audit and build manifests record the source snapshot and link-check time. The README screenshots are generated by `npm run screenshot`, not mockups.
+Run these commands after changes; the generated build manifest records the source snapshot, and the link-audit report records link-check results. The README screenshots are generated by `npm run screenshot`, not mockups.
 
 ## Project structure and maintenance
 
@@ -165,9 +164,9 @@ data/tooling/html-generator/template.html
 scripts/                      Shared validation, build, documents, preview, and tests
 src/web/styles/               Website and standalone-guide design systems
 src/web/scripts/              Theme, review state, and browser interactions
-src/web/docs/                 Published offline documents
+src/web/docs/                 Generated offline documents (not committed)
 test/                         Data, generation, and review-state regression tests
-output/                       Generated guides and audit evidence
+output/                       Generated guides, manifest, and audit evidence (guides/manifest not committed)
 ```
 
 ### Change content
@@ -189,13 +188,9 @@ The site includes a skip link, semantic headings, visible keyboard focus, labele
 
 ## Automation and deployment
 
-Pull requests run the shared [build and validation action](.github/actions/build-checklist/action.yml). GitHub Pages and production Azure Storage use the same validated site bundle, including all offline formats. The manual offline workflow publishes the three guides as artifacts. The weekly/manual link-audit workflow publishes its JSON report and fails on unresolved checks.
+Pull requests run the shared [build and validation action](.github/actions/build-checklist/action.yml). Pushes to `master` publish the validated site bundle, including all offline formats, to GitHub Pages. The manual offline workflow publishes the three guides as artifacts. The weekly/manual link-audit workflow publishes its JSON report and fails on unresolved checks. The weekly/manual cleanup workflow permanently deletes old workflow runs, with their logs and artifacts: it keeps the latest run of each workflow and removes every run of workflows that no longer exist on `master` (runs still in progress, or on open pull request branches, are not purged).
 
-Existing Azure Storage deployments still use repository variables `CLIENT_ID`, `TENANT_ID`, and `SUBSCRIPTION_ID`, plus the `SECRET_ID` secret. Secret values are passed through environment variables rather than interpolated into shell commands. Configure least-privilege storage permissions and rotate that credential; moving to OIDC requires a federated identity to be provisioned first and is not assumed by this change.
-
-The optional `_headers` file is for hosts that support that convention. GitHub Pages and Azure Storage do not automatically apply it; configure equivalent security headers at the CDN/edge if required. The former service worker is retired to avoid stale content. Use the standalone guides for offline reading.
-
-This repository update does not itself deploy or change any Azure infrastructure.
+The optional `_headers` file is for hosts that support that convention. GitHub Pages does not apply it; configure equivalent security headers at a CDN/edge if required. The former service worker is retired to avoid stale content. Use the standalone guides for offline reading.
 
 ## Contributing
 

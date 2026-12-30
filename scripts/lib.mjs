@@ -8,6 +8,15 @@ export const readJson = async (...parts) => JSON.parse(await readFile(fromRoot(.
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+// Publication labels follow the build date; catalog.reviewed records the last content review.
+export function publication(date = new Date()) {
+  return {
+    published: date.toISOString().slice(0, 10),
+    edition: date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    year: String(date.getUTCFullYear())
+  };
+}
+
 export function validate(catalog, sections) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(catalog.reviewed)) throw new Error('Invalid review date');
   const ids = new Set();

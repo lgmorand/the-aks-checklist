@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { build, renderItem, renderGuide } from '../scripts/build.mjs';
-import { loadChecklist, validate, toFta, escapeHtml, fromRoot, readJson } from '../scripts/lib.mjs';
+import { loadChecklist, validate, toFta, escapeHtml, fromRoot, readJson, publication } from '../scripts/lib.mjs';
 import { emptyReview, parseReview, completion } from '../src/web/scripts/review-state.js';
 
 const { catalog, sections, items } = await loadChecklist();
-await build();
+const release = await build();
 test('all sections and items are validated, registered, and unique', () => {
   assert.equal(sections.length, 15);
   assert.ok(items.length >= 200);
@@ -49,10 +49,17 @@ test('website, FTA, and standalone HTML are generated from the same complete sou
     assert.ok(html.includes(`data-id="${item.guid}"`));
     assert.ok(guide.includes(`id="${item.guid}"`));
   }
-  assert.ok(!/%(?:CONTENT|COUNT|DATA|TAGS|EDITION)%/.test(html));
+  assert.ok(!/%(?:CONTENT|COUNT|DATA|TAGS|EDITION|PUBLISHED|YEAR)%/.test(html));
+  assert.ok(html.includes(`Published <time datetime="${release.published}">`));
+  assert.ok(guide.includes(`${release.edition}<br>Published ${release.published}`));
   assert.ok(!/[ \t]+$/m.test(html), 'Generated HTML has no trailing whitespace');
   assert.ok(!guide.includes('<link rel="stylesheet"'));
   assert.equal(guide, await readFile(fromRoot('src', 'web', 'docs', 'AKS-Checklist.html'), 'utf8'));
+});
+test('edition follows the publication date in UTC', () => {
+  const newYear = publication(new Date('2026-12-31T23:30:00-02:00'));
+  assert.deepEqual(newYear, { published: '2027-01-01', edition: 'January 2027', year: '2027' });
+  assert.ok(renderGuide(catalog, sections, '', newYear).includes('January 2027<br>Published 2027-01-01'));
 });
 test('standalone guide includes support caveats, all sections, and priority meaning', () => {
   const guide = renderGuide(catalog, sections, '');

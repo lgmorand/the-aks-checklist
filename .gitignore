@@ -12,6 +12,13 @@ data/tooling/result.txt
 .playwright/
 test-results/
 
+# Generated site and guide outputs
+src/web/index.html
+src/web/docs/
+src/web/fta/
+output/AKS-Checklist.*
+output/build-manifest.json
+
 # Editor directories and files
 .idea
 .vscode

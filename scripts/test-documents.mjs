@@ -28,7 +28,7 @@ function zipEntry(buffer, filename) {
   throw new Error(`Missing DOCX part: ${filename}`);
 }
 const normalized = (text) => text.normalize('NFKC').replace(/\s+/g, ' ').trim();
-const { catalog, sections, items } = await loadChecklist();
+const { sections, items } = await loadChecklist();
 const pdfBytes = await readFile(fromRoot('output', 'AKS-Checklist.pdf'));
 assert.ok(pdfBytes.subarray(0, 5).toString() === '%PDF-', 'PDF signature');
 const loadingTask = getDocument({ data: new Uint8Array(pdfBytes), isEvalSupported: false });
@@ -46,7 +46,7 @@ for (let index = 1; index <= pdf.numPages; index++) {
 const text = pages.join(' ');
 for (const item of items) assert.ok(text.replace(/\s/g, '').includes(normalized(item.title).replace(/\s/g, '')), `PDF includes: ${item.title}`);
 assert.ok(pages[0].includes('Production-ready.'), 'PDF cover');
-assert.ok(text.includes(catalog.reviewed), 'PDF review date');
+assert.match(text, /Published \d{4}-\d{2}-\d{2}/, 'PDF publication date');
 assert.ok((await pdf.getOutline())?.length > 0, 'PDF outline/bookmarks');
 assert.ok(await (await pdf.getPage(1)).getStructTree(), 'PDF is tagged');
 await loadingTask.destroy();

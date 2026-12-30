@@ -1,0 +1,46 @@
+name: Clean up old workflow runs
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 6 * * 1'
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+concurrency:
+  group: cleanup-runs
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep the latest run per workflow and purge removed workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          export existing pending
+          existing=$(gh api "repos/$GH_REPO/contents/.github/workflows" --jq '.[].path')
+          # Open PR branches may run workflows that are not on the default branch yet.
+          pending=$(gh api --paginate "repos/$GH_REPO/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.ref != .base.repo.default_branch) | .head.ref')
+          runs=$(gh api --paginate "repos/$GH_REPO/actions/runs?per_page=100" \
+            --jq '.workflow_runs[] | [.workflow_id, .created_at, .id, .status, .path, .head_branch] | @tsv')
+          # Newest first per workflow. Runs still in progress are never deleted.
+          printf '%s\n' "$runs" | sort -t $'\t' -k1,1n -k2,2r \
+            | awk -F '\t' '
+                BEGIN {
+                  split(ENVIRON["existing"], files, "\n"); for (i in files) present[files[i]]
+                  split(ENVIRON["pending"], heads, "\n"); for (i in heads) open[heads[i]]
+                }
+                {
+                  file = $5; sub(/@.*/, "", file)
+                  removed = file ~ /^\.github\/workflows\// && !(file in present) && !($6 in open)
+                  older = seen[$1]++
+                  if ($4 == "completed" && (removed || older)) print $3
+                }' \
+            | while read -r id; do
+                gh api --method DELETE "repos/$GH_REPO/actions/runs/$id"
+                echo "Deleted run $id"
+              done
