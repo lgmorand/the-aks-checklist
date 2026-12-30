@@ -12,9 +12,9 @@ test('all sections and items are validated, registered, and unique', () => {
   assert.ok(items.length >= 200);
   assert.doesNotThrow(() => validate(catalog, sections));
 });
-test('validation rejects duplicate GUIDs, titles, missing references, unsafe links, and priority typos', () => {
+test('validation rejects duplicate GUIDs, titles, missing references, unsafe links, spaced tags, and priority typos', () => {
   for (const [field, value] of [
-    ['guid', items[1].guid], ['title', items[1].title], ['documentation', []],
+    ['guid', items[1].guid], ['title', items[1].title], ['documentation', []], ['tags', ['all', 'resource management']],
     ['documentation', [{ title: 'Unsafe', url: 'javascript:alert(1)' }]], ['priority', 'low']
   ]) {
     const changed = structuredClone(sections);

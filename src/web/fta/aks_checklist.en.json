@@ -184,7 +184,7 @@
     },
     {
       "text": "Limit access to admin kubeconfig (get-credentials --admin)",
-      "description": "To limit who can get that Kubernetes configuration (kubeconfig) information and to limit the permissions they then have, you can use Azure role-based access control (Azure RBAC).",
+      "description": "Use Azure role-based access control (Azure RBAC) to limit who can retrieve the cluster's Kubernetes configuration file (kubeconfig), especially admin credentials, and to limit the permissions they then have.",
       "guid": "a2fe27b2-e287-401a-8352-beedf79b488d",
       "subcategory": "security",
       "category": "Identity and Access Management",
@@ -261,7 +261,7 @@
     },
     {
       "text": "Assess customer-managed encryption keys and their lifecycle",
-      "description": "AKS encrypts data at rest using platform protection. If customer-managed keys are required, assess supported KMS options and Key Vault availability, permissions, purge protection, rotation, and recovery. The newer KMS data-encryption experience is documented as preview; do not treat it as a production default.\n\nDistinguish legacy etcd KMS from the newer KMS data-encryption configuration. Check Kubernetes version, regional availability, and support status before enabling either; loss of a required key can make encrypted secrets unrecoverable.",
+      "description": "AKS encrypts data at rest using platform protection, and new clusters on Kubernetes 1.37 or later encrypt etcd with platform-managed keys by default unless infrastructure encryption is explicitly configured. If customer-managed keys are required, assess KMS data encryption and Key Vault availability, permissions, purge protection, rotation, and recovery.\n\nDistinguish legacy etcd KMS from KMS data encryption, which requires Kubernetes 1.33 or later and a managed identity, cannot be disabled once enabled, and does not yet support Key Vault access through private endpoints. Check regional availability before enabling it; loss of a required key can make encrypted secrets unrecoverable.",
       "guid": "e7ba73a3-0508-4f80-806f-527db30cee96",
       "subcategory": "secrets",
       "category": "Governance and Security",
@@ -471,7 +471,7 @@
     },
     {
       "text": "Choose supported L7 ingress and plan Gateway API migration",
-      "description": "Use a supported ingress or Gateway API implementation for HTTP routing, TLS, and policy. Upstream Ingress NGINX maintenance ended in March 2026; AKS application routing NGINX critical-security-patch support runs through November 2026. Evaluate application routing Gateway API, Application Gateway for Containers, or Istio ingress against feature and support requirements.",
+      "description": "Use a supported ingress or Gateway API implementation for HTTP routing, TLS, and policy. Upstream Ingress NGINX maintenance ended in March 2026; AKS application routing NGINX critical-security-patch support ended in November 2026. Evaluate application routing Gateway API, Application Gateway for Containers, or Istio ingress against feature and support requirements.",
       "guid": "b3808b9f-a1cf-4204-ad01-3a923ce474db",
       "subcategory": "network",
       "category": "Network Topology and Connectivity",
@@ -678,7 +678,7 @@
       "text": "Validate DNS resolution and private-zone ownership",
       "description": "Test cluster DNS, upstream DNS, private endpoints, and cross-network name resolution from pods and deployment runners. Monitor DNS latency and failures, scale CoreDNS when needed, and evaluate LocalDNS only against current feature availability and workload requirements.",
       "guid": "4dc325aa-f8a9-49a1-a6a5-896edbeb746c",
-      "subcategory": "networking",
+      "subcategory": "network",
       "category": "Network Topology and Connectivity",
       "severity": "High",
       "link": "https://learn.microsoft.com/en-us/azure/aks/dns-concepts"
@@ -687,7 +687,7 @@
       "text": "Evaluate Azure CNI Powered by Cilium for Linux data planes",
       "description": "Use the supported managed Cilium data plane for compatible Linux workloads. Validate NetworkPolicy behavior and migration constraints; advanced L7, FQDN, and observability features can require Advanced Container Networking Services and additional cost.",
       "guid": "e0ab94dd-554a-40d2-a60d-7500cbc5e4aa",
-      "subcategory": "networking",
+      "subcategory": "network",
       "category": "Network Topology and Connectivity",
       "severity": "Medium",
       "link": "https://learn.microsoft.com/en-us/azure/aks/azure-cni-powered-by-cilium"
@@ -696,7 +696,7 @@
       "text": "Manage TLS certificate issuance and renewal",
       "description": "Inventory external and internal certificates, automate issuance and renewal through a supported integration, and alert before expiry. Validate trust chains, TLS policy, secret rotation, and application reload behavior without relying on manual certificate replacement.",
       "guid": "f84777e4-a928-472d-a839-fdc64d4cc6c8",
-      "subcategory": "networking",
+      "subcategory": "network",
       "category": "Network Topology and Connectivity",
       "severity": "High",
       "link": "https://learn.microsoft.com/en-us/azure/aks/app-routing"
@@ -932,7 +932,7 @@
       "text": "Choose cluster autoscaler or node auto-provisioning intentionally",
       "description": "Evaluate node auto-provisioning for supported workloads and regions, or configure the cluster autoscaler for explicit node pools. Respect coexistence restrictions, quota, disruption settings, consolidation behavior, and capacity limits; do not enable competing node scalers blindly.",
       "guid": "2a9ed86e-ae0d-4d2a-a9c0-00c67234a90d",
-      "subcategory": "resource_management",
+      "subcategory": "resources",
       "category": "Resource Organization and Cost Governance",
       "severity": "Medium",
       "link": "https://learn.microsoft.com/en-us/azure/aks/node-auto-provisioning"
@@ -941,7 +941,7 @@
       "text": "Coordinate HPA, VPA, and KEDA scaling signals",
       "description": "Set realistic requests, min/max replicas, stabilization windows, and metric availability. Avoid competing controllers for the same resource signal. Use VPA recommendations or supported update modes deliberately and load-test burst and scale-to-zero behavior.",
       "guid": "5023e67c-81ec-45d2-a79c-04b4248b980b",
-      "subcategory": "resource_management",
+      "subcategory": "resources",
       "category": "Resource Organization and Cost Governance",
       "severity": "Medium",
       "link": "https://learn.microsoft.com/en-us/azure/aks/keda-about"
@@ -1026,7 +1026,7 @@
     },
     {
       "text": "Improve efficiency with K8S Tools",
-      "description": "The Kubernetes ecosystem is strengthened by many tools that make operating it easier.  Here's a few",
+      "description": "The Kubernetes ecosystem offers many tools that make clusters easier to operate. The tools listed for this check are common starting points.",
       "guid": "fd926057-60e1-4d6c-afc2-0f03b5ab3763",
       "subcategory": "operations",
       "category": "Operations",
@@ -1183,7 +1183,7 @@
     },
     {
       "text": "Use a supported and workload-compatible node operating system",
-      "description": "Select a supported Ubuntu or Azure Linux release after testing drivers, agents, and application dependencies. Azure Linux 2.0 support ended on 30 November 2025 and its node images were removed starting 31 March 2026; migrate to Azure Linux 3.0 or another supported OS.",
+      "description": "Select a supported Ubuntu or Azure Linux release after testing drivers, agents, and application dependencies.     Azure Linux 2.0 support ended on 30 November 2025 and its node images were removed starting 31 October 2026; migrate to Azure Linux 3.0 or another supported OS.",
       "guid": "d34f49c0-e964-4465-9211-520479338b13",
       "subcategory": "operations",
       "category": "Lifecycle and Support",
@@ -1258,8 +1258,17 @@
       "link": "https://learn.microsoft.com/en-us/azure/aks/concepts-network-legacy-cni"
     },
     {
-      "text": "Complete the Ingress NGINX migration before support ends",
-      "description": "Upstream Ingress NGINX maintenance ended in March 2026, and AKS application routing NGINX critical-security-patch support runs through November 2026. Test a supported Gateway API replacement in parallel, translate annotations and policy, validate TLS and traffic behavior, and plan DNS cutover and rollback.",
+      "text": "Migrate Linux Azure Network Policy Manager before its retirement",
+      "description": "AKS support for Azure Network Policy Manager (NPM) on Linux nodes ends on 30 September 2028. Inventory affected clusters, check existing policies for differences under Cilium Network Policy, plan the documented migration, and test allowed and denied traffic before and after it.",
+      "guid": "9e99df9a-798d-4f51-85ad-c13bfd2a0912",
+      "subcategory": "lifecycle",
+      "category": "Lifecycle and Support",
+      "severity": "High",
+      "link": "https://learn.microsoft.com/en-us/azure/aks/migrate-from-npm-to-cilium-network-policy"
+    },
+    {
+      "text": "Replace unsupported Ingress NGINX",
+      "description": "Upstream Ingress NGINX maintenance ended in March 2026, and AKS application routing NGINX critical-security-patch support ended in November 2026. Treat remaining controllers as unsupported: test a supported Gateway API replacement in parallel, translate annotations and policy, validate TLS and traffic behavior, and plan DNS cutover and rollback.",
       "guid": "8bd95d4e-46d5-4424-a7fe-c43f2ab7933f",
       "subcategory": "lifecycle",
       "category": "Lifecycle and Support",
@@ -1346,7 +1355,7 @@
     },
     {
       "text": "Configure alerts on the most critical metrics (see Container Insights for recommendations)",
-      "description": "Alerts can provide early warnings of issues, etc in your cluster",
+      "description": "Alerts provide early warning of issues in your cluster.",
       "guid": "67f7a9ed-5b31-4f38-a3f3-9812b2463cff",
       "subcategory": "monitoring",
       "category": "Observability",
@@ -1378,7 +1387,7 @@
       "text": "Define SLIs, SLOs, and actionable error-budget alerts",
       "description": "Measure user-visible availability and latency, set service objectives, and page on actionable symptoms or error-budget burn. Include pending pods, failed scheduling, persistent-volume attachment, DNS, certificate expiry, and failed upgrades in platform alerts.",
       "guid": "b58b7f4b-c234-4e67-a3f8-687fcf593a8e",
-      "subcategory": "observability",
+      "subcategory": "monitoring",
       "category": "Observability",
       "severity": "High",
       "link": "https://learn.microsoft.com/en-us/azure/aks/monitor-aks"
@@ -1387,7 +1396,7 @@
       "text": "Test incident response and diagnostic-data retention",
       "description": "Maintain dashboards, runbooks, escalation paths, audit-log access, and diagnostic retention for the investigation window. Run an incident exercise and verify alerts reach an accountable responder. Protect logs from leaking secrets and excessive collection costs.",
       "guid": "2f3a41e0-12d4-4493-aa07-448b7cdcc79a",
-      "subcategory": "observability",
+      "subcategory": "monitoring",
       "category": "Observability",
       "severity": "High",
       "link": "https://learn.microsoft.com/en-us/azure/aks/monitor-aks"
@@ -1396,7 +1405,7 @@
       "text": "Correlate OpenTelemetry traces with workload metrics and logs",
       "description": "Instrument application request paths with OpenTelemetry or a supported Application Insights integration. Preserve correlation IDs, control sampling and cardinality, and validate that dependency failures can be traced across service boundaries without exposing sensitive data.",
       "guid": "1ede9e95-2888-478b-aee8-2188572848eb",
-      "subcategory": "observability",
+      "subcategory": "monitoring",
       "category": "Observability",
       "severity": "Medium",
       "link": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview"
@@ -1957,7 +1966,7 @@
     },
     {
       "text": "Network Segmentation of Docker Registries",
-      "description": "Limit access to a registry by assigning virtual network private IP addresses to the registry endpoints and using Azure Private Link. Network traffic between the clients on the virtual network and the registry's private endpoints traverses the virtual network and a private link on the Microsoft backbone network, eliminating exposure from the public internet. Private Link also enables enables private registry access from on-premises through Azure ExpressRoute private peering or a VPN gateway.",
+      "description": "Limit access to a registry by assigning virtual network private IP addresses to the registry endpoints and using Azure Private Link. Network traffic between the clients on the virtual network and the registry's private endpoints traverses the virtual network and a private link on the Microsoft backbone network, eliminating exposure from the public internet. Private Link also enables private registry access from on-premises through Azure ExpressRoute private peering or a VPN gateway.",
       "guid": "6ae51d09-8142-4979-95ed-7ec3451de81c",
       "subcategory": "security",
       "category": "Governance and Security",

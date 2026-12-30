@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-05T23:28:50.271Z",
+  "checkedAt": "2026-12-30T13:08:21.504Z",
   "counts": {
-    "pass": 198,
+    "pass": 199,
     "fail": 0,
     "blocked": 0
   },
@@ -1122,7 +1122,7 @@
       "url": "https://learn.microsoft.com/en-us/azure/aks/gpu-multi-instance",
       "status": 200,
       "finalUrl": "https://learn.microsoft.com/en-us/azure/aks/gpu-multi-instance",
-      "title": "Create a multi-instance GPU node pool in Azure Kubernetes Service (AKS) - Azure Kubernetes Service | Microsoft Learn",
+      "title": "Create a single strategy multi-instance GPU node pool in Azure Kubernetes Service (AKS) - Azure Kubernetes Service | Microsoft Learn",
       "fragmentChecked": false,
       "fragmentFound": true,
       "outcome": "pass",
@@ -1289,6 +1289,19 @@
       "sources": [
         "identity.json: ed127dd1-42b0-46b2-8c69-99a646f3389a",
         "identity.json: 1f711a74-3672-470b-b8b8-a2148d640d79"
+      ]
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/aks/migrate-from-npm-to-cilium-network-policy",
+      "status": 200,
+      "finalUrl": "https://learn.microsoft.com/en-us/azure/aks/migrate-from-npm-to-cilium-network-policy",
+      "title": "Migrate from Network Policy Manager (NPM) to Cilium Network Policy - Azure Kubernetes Service | Microsoft Learn",
+      "fragmentChecked": false,
+      "fragmentFound": true,
+      "outcome": "pass",
+      "sources": [
+        "lifecycle.json: 9e99df9a-798d-4f51-85ad-c13bfd2a0912",
+        "README.md"
       ]
     },
     {
@@ -1577,6 +1590,7 @@
       "fragmentFound": true,
       "outcome": "pass",
       "sources": [
+        "lifecycle.json: d34f49c0-e964-4465-9211-520479338b13",
         "lifecycle.json: e189c599-df0d-45a7-9dd4-ce32c1881370",
         "lifecycle.json: d9565666-bd2a-481d-ac65-2aec1281e628",
         "README.md"
@@ -1902,8 +1916,7 @@
       "fragmentFound": true,
       "outcome": "pass",
       "sources": [
-        "lifecycle.json: d34f49c0-e964-4465-9211-520479338b13",
-        "README.md"
+        "lifecycle.json: d34f49c0-e964-4465-9211-520479338b13"
       ]
     },
     {
@@ -2390,7 +2403,7 @@
       "url": "https://lgmorand.github.io/the-aks-checklist/",
       "status": 200,
       "finalUrl": "https://lgmorand.github.io/the-aks-checklist/",
-      "title": "The Azure Kubernetes Service Checklist - ✨ Be ready for production ✨",
+      "title": "The AKS Checklist | Build with confidence",
       "fragmentChecked": false,
       "fragmentFound": true,
       "outcome": "pass",

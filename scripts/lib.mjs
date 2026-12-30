@@ -29,6 +29,8 @@ export function validate(catalog, sections) {
       titles.add(title);
       if (!['High', 'Medium', 'Low'].includes(item.priority)) throw new Error(`Invalid priority: ${location}`);
       if (!Array.isArray(item.tags) || !item.tags.includes('all')) throw new Error(`Missing tags: ${location}`);
+      // The website stores tags in a space-separated HTML attribute.
+      if (item.tags.some((tag) => !/^\S+$/.test(tag))) throw new Error(`Empty tag or tag with whitespace: ${location}`);
       if (!item.documentation?.length) throw new Error(`Missing documentation: ${location}`);
       for (const link of [...item.documentation, ...(item.tools ?? [])]) {
         if (!link.title?.trim()) throw new Error(`Missing link title: ${location}`);

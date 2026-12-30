@@ -142,7 +142,7 @@
     "title": "Configure alerts on the most critical metrics (see Container Insights for recommendations)",
     "priority": "High",
     "guid": "67f7a9ed-5b31-4f38-a3f3-9812b2463cff",
-    "description": "Alerts can provide early warnings of issues, etc in your cluster",
+    "description": "Alerts provide early warning of issues in your cluster.",
     "documentation": [
       {
         "title": "Metric alert rules in Container insights",
@@ -216,7 +216,7 @@
     ],
     "tags": [
       "all",
-      "observability"
+      "monitoring"
     ]
   },
   {
@@ -232,7 +232,7 @@
     ],
     "tags": [
       "all",
-      "observability"
+      "monitoring"
     ]
   },
   {
@@ -248,7 +248,7 @@
     ],
     "tags": [
       "all",
-      "observability"
+      "monitoring"
     ]
   }
 ]

@@ -5,7 +5,7 @@
 [![Validation](https://github.com/lgmorand/the-aks-checklist/actions/workflows/build.yml/badge.svg)](https://github.com/lgmorand/the-aks-checklist/actions/workflows/build.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-1754c4)](LICENSE)
 
-An independent, community-maintained production-readiness review for **Azure Kubernetes Service**. The November 2026 edition contains **202 checks across 15 review areas**, grounded in Microsoft documentation and upstream Kubernetes guidance.
+An independent, community-maintained production-readiness review for **Azure Kubernetes Service**. The November 2026 edition contains **203 checks across 15 review areas**, grounded in Microsoft documentation and upstream Kubernetes guidance.
 
 **[Open the live checklist](https://lgmorand.github.io/the-aks-checklist/)** · [PDF field guide](src/web/docs/AKS-Checklist.pdf) · [Editable Word guide](output/AKS-Checklist.docx) · [Standalone HTML](output/AKS-Checklist.html)
 
@@ -55,6 +55,8 @@ These are review priorities, not vulnerability severities or an automated risk s
 
 **Guidance reviewed: 5 November 2026.** This refresh audited the original 168 entries, added 36 checks, and removed a duplicate storage entry and the long-retired managed Kubernetes dashboard recommendation. Existing retained GUIDs are preserved.
 
+**Targeted corrections: 30 December 2026.** Updated the Azure Linux 2.0 image removal date, KMS data-encryption status, and Ingress NGINX end of support, and added the Linux Azure NPM retirement check. This was not a full content review.
+
 The review corrected obsolete branding, unsupported recommendations, inaccurate Windows statements, copied descriptions, blanket networking defaults, misleading encryption and SLA claims, and inappropriate backup guidance. It adds architecture, lifecycle, observability, and cost sections and covers Gateway API migration, workload federation, CSI storage, Pod Security Standards, supply-chain provenance, maintenance, recovery testing, and evidence-based exceptions.
 
 ### Lifecycle actions to prioritize
@@ -63,17 +65,18 @@ Dates below are documented Microsoft timelines, not a promise of availability in
 
 | Area | Documented lifecycle / action | Primary source |
 |---|---|---|
-| Ingress NGINX | Upstream maintenance ended March 2026. AKS application routing NGINX critical-security-patch support runs through November 2026. Test and cut over to a supported Gateway API implementation. | [AKS ingress migration](https://learn.microsoft.com/en-us/azure/aks/app-routing-nginx-to-gateway-api-migration) |
-| Azure Linux 2.0 | Support ended 30 November 2025; node-image removal began 31 March 2026. Use a supported OS and validate image/scale operations. | [Azure Linux AKS support cycle](https://learn.microsoft.com/en-us/azure/azure-linux/aks-support-cycle) |
+| Ingress NGINX | Upstream maintenance ended March 2026. AKS application routing NGINX critical-security-patch support ended in November 2026. Cut over remaining controllers to a supported Gateway API implementation. | [AKS ingress migration](https://learn.microsoft.com/en-us/azure/aks/app-routing-nginx-to-gateway-api-migration) |
+| Azure Linux 2.0 | Support ended 30 November 2025; node-image removal began 31 October 2026. Use a supported OS and validate image/scale operations. | [AKS version support](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) |
 | Pod-managed identity | Open-source project deprecated in 2022 and archived in 2023; AKS add-on patch support ended September 2025. Migrate to Microsoft Entra Workload ID. | [Workload ID migration](https://learn.microsoft.com/en-us/azure/aks/workload-identity-migrate-from-pod-identity) |
 | Basic Load Balancer / Availability Sets | AKS support ended 30 September 2025. Follow the supported infrastructure migration paths. | [Basic Load Balancer upgrade](https://learn.microsoft.com/en-us/azure/aks/upgrade-basic-load-balancer-on-aks) |
 | Windows Server 2019 | AKS support ended 1 March 2026; image removal is scheduled for 1 April 2027. | [Windows support and considerations](https://learn.microsoft.com/en-us/azure/aks/windows-vs-linux-containers) |
 | Windows Annual Channel preview | Support ended 15 May 2026; image removal is scheduled for 15 May 2027. Migrate to supported LTSC images. | [Windows support and considerations](https://learn.microsoft.com/en-us/azure/aks/windows-vs-linux-containers) |
 | Windows Azure NPM | AKS Windows support ended 30 September 2026. Validate a supported replacement policy engine. | [Network policy support](https://learn.microsoft.com/en-us/azure/aks/use-network-policies) |
 | Kubenet | Retirement scheduled for 31 March 2028. Plan migration to Azure CNI Overlay. | [Legacy networking](https://learn.microsoft.com/en-us/azure/aks/concepts-network-legacy-cni) |
+| Linux Azure NPM | Support ends 30 September 2028. Plan migration to Cilium Network Policy. | [NPM migration](https://learn.microsoft.com/en-us/azure/aks/migrate-from-npm-to-cilium-network-policy) |
 | Kubernetes versions | Use the regional release calendar rather than hard-coded “latest” versions. Microsoft documents platform-initiated upgrades starting 1 June 2027 after the unsupported-version grace period. | [AKS version policy](https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions) |
 
-Other support-sensitive capabilities, such as the newer KMS data-encryption experience and IMDS restriction, are explicitly described as preview where Microsoft currently labels them that way; they are not recommended as unconditional production defaults.
+Other support-sensitive capabilities, such as IMDS restriction, are explicitly described as preview where Microsoft currently labels them that way; they are not recommended as unconditional production defaults.
 
 ### Architecture references
 
@@ -145,7 +148,7 @@ Validation evidence for this refresh:
 | `npm run documents` | Passed: HTML, Word, PDF, FTA data, and site generated successfully. |
 | `npm run test:documents` | Passed: complete check-title coverage, tagged A4 PDF, bookmarks, nonblank pages, Word styles/hyperlinks, and identical published copies. |
 | `npm run test:ui` | Passed: themes, saved state, migration, filters, import/export, print, responsive layouts, downloads, and no-JavaScript guidance. |
-| `npm run check:links` | Passed: 198 unique URLs; 0 failed and 0 blocked. See the timestamped audit report. |
+| `npm run check:links` | Passed: 199 unique URLs; 0 failed and 0 blocked. See the timestamped audit report. |
 | `npm audit` | Passed: no known dependency vulnerabilities reported. |
 
 Run these commands after changes; the committed link-audit and build manifests record the source snapshot and link-check time. The README screenshots are generated by `npm run screenshot`, not mockups.
@@ -170,7 +173,7 @@ output/                       Generated guides and audit evidence
 ### Change content
 
 1. Edit the appropriate English JSON file. Keep an existing entry's GUID when correcting or expanding it.
-2. Provide `title`, `description`, `priority` (`High`, `Medium`, `Low`), a unique GUID, `tags` including `all`, and at least one titled HTTPS `documentation` link. Optional fields include `detail`, `tools`, and the existing FTA scoring metadata.
+2. Provide `title`, `description`, `priority` (`High`, `Medium`, `Low`), a unique GUID, `tags` including `all` (no whitespace; reuse an existing tag rather than adding a synonym), and at least one titled HTTPS `documentation` link. Optional fields include `detail`, `tools`, and the existing FTA scoring metadata.
 3. Use current product names and supported guidance. Avoid unqualified “always” recommendations, hard-coded latest versions, and preview features presented as general production requirements.
 4. To add a section, register its file, title, summary, and FTA category in the catalogue. The website, navigation, exports, and FTA output all discover sections there.
 5. Update the reviewed date only after revalidating the guidance. Check retirement announcements and API/add-on/OS support independently of Kubernetes LTS.
@@ -186,7 +189,7 @@ The site includes a skip link, semantic headings, visible keyboard focus, labele
 
 ## Automation and deployment
 
-Pull requests run the shared [build and validation action](.github/actions/build-checklist/action.yml). GitHub Pages, production Azure Storage, and staging Azure Storage use the same validated site bundle, including all offline formats. The manual offline workflow publishes the three guides as artifacts. The weekly/manual link-audit workflow publishes its JSON report and fails on unresolved checks.
+Pull requests run the shared [build and validation action](.github/actions/build-checklist/action.yml). GitHub Pages and production Azure Storage use the same validated site bundle, including all offline formats. The manual offline workflow publishes the three guides as artifacts. The weekly/manual link-audit workflow publishes its JSON report and fails on unresolved checks.
 
 Existing Azure Storage deployments still use repository variables `CLIENT_ID`, `TENANT_ID`, and `SUBSCRIPTION_ID`, plus the `SECRET_ID` secret. Secret values are passed through environment variables rather than interpolated into shell commands. Configure least-privilege storage permissions and rotate that credential; moving to OIDC requires a federated identity to be provisioned first and is not assumed by this change.
 
@@ -196,7 +199,7 @@ This repository update does not itself deploy or change any Azure infrastructure
 
 ## Contributing
 
-Fork [the repository](https://github.com/lgmorand/the-aks-checklist), create a focused branch, and open a pull request **against `staging`**, following the [pull request template](.github/PULL_REQUEST_TEMPLATE.md). English JSON is the canonical source. Include first-party documentation for new recommendations and report the exact validation commands and results.
+Fork [the repository](https://github.com/lgmorand/the-aks-checklist), create a focused branch, and open a pull request against `master`. English JSON is the canonical source. Include first-party documentation for new recommendations and report the exact validation commands and results.
 
 Prioritize common production scenarios while making specialized requirements conditional. Do not add credentials, private customer details, or unverifiable automated compliance claims.
 

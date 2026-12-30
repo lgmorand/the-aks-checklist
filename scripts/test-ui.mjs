@@ -48,6 +48,11 @@ try {
   check(await page.locator('#empty-state').isVisible(), 'empty search result');
   await page.locator('#search').fill('');
   await page.locator('#priority-filter').selectOption('all');
+  for (const tag of new Set(items.flatMap((item) => item.tags).filter((tag) => tag !== 'all'))) {
+    await page.locator('#tag-filter').selectOption(tag);
+    const expected = items.filter((item) => item.tags.includes(tag)).length;
+    check(await page.locator('.check-item:visible').count() === expected, `tag filter shows every "${tag}" check`);
+  }
   await page.locator('#tag-filter').selectOption('all');
   await page.locator('#section-architecture [data-action="complete"]').click();
   check(await page.locator('#section-architecture .item-check:checked').count() === sections[0].items.length, 'complete section');
