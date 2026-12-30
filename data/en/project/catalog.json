@@ -1,6 +1,5 @@
 {
   "reviewed": "2026-11-05",
-  "edition": "November 2026",
   "categories": [
     { "id": "architecture", "title": "Architecture & governance", "summary": "Start with business outcomes, shared responsibility, and a deliberate platform design.", "fta": "Architecture and Governance" },
     { "id": "identity", "title": "Identity & access", "summary": "Use Microsoft Entra ID, least privilege, and secretless access.", "fta": "Identity and Access Management", "legacy": "identity---authorization" },

@@ -5,7 +5,7 @@
 [![Validation](https://github.com/lgmorand/the-aks-checklist/actions/workflows/build.yml/badge.svg)](https://github.com/lgmorand/the-aks-checklist/actions/workflows/build.yml)
 [![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-1754c4)](LICENSE)
 
-An independent, community-maintained production-readiness review for **Azure Kubernetes Service**. The November 2026 edition contains **203 checks across 15 review areas**, grounded in Microsoft documentation and upstream Kubernetes guidance.
+An independent, community-maintained production-readiness review for **Azure Kubernetes Service**. The checklist contains **203 checks across 15 review areas**, grounded in Microsoft documentation and upstream Kubernetes guidance.
 
 **[Open the live checklist](https://lgmorand.github.io/the-aks-checklist/)** · [PDF field guide](src/web/docs/AKS-Checklist.pdf) · [Editable Word guide](output/AKS-Checklist.docx) · [Standalone HTML](output/AKS-Checklist.html)
 
@@ -117,7 +117,7 @@ Open `http://127.0.0.1:4173`. Stop the preview with Ctrl+C. On Linux CI, use `np
 | `npm run screenshot` | Capture fresh light/dark README screenshots from the actual local site. Run after `build`. |
 | `npm run preview` | Serve only the static website on loopback; missing resources return 404. |
 
-The review date is explicit metadata, not the build date. A rebuild does not claim the content was researched again.
+The site and offline guides show the edition month and publication date of the build (UTC), so every deployment updates them. `reviewed` in `catalog.json` is separate metadata recording the last full content review; a rebuild does not claim the content was researched again.
 
 ### Generated deliverables
 
@@ -189,13 +189,9 @@ The site includes a skip link, semantic headings, visible keyboard focus, labele
 
 ## Automation and deployment
 
-Pull requests run the shared [build and validation action](.github/actions/build-checklist/action.yml). GitHub Pages and production Azure Storage use the same validated site bundle, including all offline formats. The manual offline workflow publishes the three guides as artifacts. The weekly/manual link-audit workflow publishes its JSON report and fails on unresolved checks.
+Pull requests run the shared [build and validation action](.github/actions/build-checklist/action.yml). Pushes to `master` publish the validated site bundle, including all offline formats, to GitHub Pages. The manual offline workflow publishes the three guides as artifacts. The weekly/manual link-audit workflow publishes its JSON report and fails on unresolved checks. The weekly/manual cleanup workflow permanently deletes old workflow runs, with their logs and artifacts: it keeps the latest run of each workflow and removes every run of workflows that no longer exist on `master` (runs still in progress, or on open pull request branches, are not purged).
 
-Existing Azure Storage deployments still use repository variables `CLIENT_ID`, `TENANT_ID`, and `SUBSCRIPTION_ID`, plus the `SECRET_ID` secret. Secret values are passed through environment variables rather than interpolated into shell commands. Configure least-privilege storage permissions and rotate that credential; moving to OIDC requires a federated identity to be provisioned first and is not assumed by this change.
-
-The optional `_headers` file is for hosts that support that convention. GitHub Pages and Azure Storage do not automatically apply it; configure equivalent security headers at the CDN/edge if required. The former service worker is retired to avoid stale content. Use the standalone guides for offline reading.
-
-This repository update does not itself deploy or change any Azure infrastructure.
+The optional `_headers` file is for hosts that support that convention. GitHub Pages does not apply it; configure equivalent security headers at a CDN/edge if required. The former service worker is retired to avoid stale content. Use the standalone guides for offline reading.
 
 ## Contributing
 

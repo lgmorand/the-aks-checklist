@@ -9,7 +9,7 @@ import { build } from './build.mjs';
 import { loadChecklist, fromRoot } from './lib.mjs';
 import { startPreview } from './preview.mjs';
 
-await build();
+const release = await build();
 const { catalog, sections, items } = await loadChecklist();
 const blue = '0C3476';
 const cyan = '7EDDEB';
@@ -36,8 +36,8 @@ const cover = new Table({
         new Paragraph({ spacing: { after: 950 }, children: [run('An evidence-led guide to architecting, securing, and operating resilient Kubernetes platforms on Azure.', { color: 'D7E7FF', size: 26 })] }),
         new Paragraph({ spacing: { after: 180 }, children: [run(`${items.length} practical checks   /   ${sections.length} review areas`, { color: cyan, size: 28, bold: true })] }),
         new Paragraph({ spacing: { after: 1100 }, children: [run('Five Well-Architected pillars. One stronger production baseline.', { color: 'D7E7FF', size: 21 })] }),
-        new Paragraph({ spacing: { after: 150 }, children: [run(catalog.edition, { color: 'FFFFFF', size: 25, bold: true })] }),
-        new Paragraph({ spacing: { after: 600 }, children: [run(`Guidance reviewed ${catalog.reviewed}`, { color: 'B6D7FF', size: 20 })] }),
+        new Paragraph({ spacing: { after: 150 }, children: [run(release.edition, { color: 'FFFFFF', size: 25, bold: true })] }),
+        new Paragraph({ spacing: { after: 600 }, children: [run(`Published ${release.published}`, { color: 'B6D7FF', size: 20 })] }),
         new Paragraph({ children: [run('COMMUNITY MAINTAINED / INDEPENDENT PROJECT', { color: 'B6D7FF', size: 16, characterSpacing: 18 })] })
       ]
     })]
@@ -47,7 +47,7 @@ const body = [
   new Paragraph({ heading: HeadingLevel.HEADING_1, children: [run('A stronger baseline, not a rubber stamp.')] }),
   p('Use this guide to make architecture decisions explicit. Select applicable checks, capture evidence, and assign owners to risks and exceptions. Completion is not a security certification or an application availability guarantee.'),
   p('Guidance applies to AKS Automatic and Standard where supported. Validate your region, cloud, Kubernetes version, operating system, and feature support. Preview capabilities are not a production default; verify current Microsoft documentation before implementation.'),
-  new Paragraph({ heading: HeadingLevel.HEADING_2, text: `Lifecycle watch / ${catalog.edition}` }),
+  new Paragraph({ heading: HeadingLevel.HEADING_2, text: `Lifecycle watch / ${release.edition}` }),
   ...catalog.notices.flatMap((notice) => [p(notice.text), link(notice.title, notice.url)]),
   new Paragraph({ heading: HeadingLevel.HEADING_2, text: 'How to use this guide' }),
   p('1. Define business requirements, platform ownership, service objectives, and trust boundaries.'),
@@ -96,7 +96,7 @@ body.push(
 );
 const document = new Document({
   creator: 'AKS Checklist contributors', title: 'The AKS Checklist', subject: 'AKS production-readiness field guide',
-  description: `${catalog.edition}. Reviewed ${catalog.reviewed}. ${items.length} checks across ${sections.length} review areas.`,
+  description: `${release.edition}. Published ${release.published}. ${items.length} checks across ${sections.length} review areas.`,
   keywords: 'Azure, AKS, Kubernetes, architecture, production readiness', language: 'en-US',
   styles: {
     default: {
@@ -116,7 +116,7 @@ const document = new Document({
     { properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 720, bottom: 720, left: 720, right: 720 } } }, children: [cover] },
     {
       properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1100, bottom: 1100, left: 1000, right: 1000 } } },
-      headers: { default: new Header({ children: [new Paragraph({ border: { bottom: { color: 'DDE7F3', style: BorderStyle.SINGLE, size: 6, space: 6 } }, children: [run('AKS / CHECKLIST', { color: blue, size: 17, bold: true }), run(`    ${catalog.edition} field guide`, { color: '536780', size: 17 })] })] }) },
+      headers: { default: new Header({ children: [new Paragraph({ border: { bottom: { color: 'DDE7F3', style: BorderStyle.SINGLE, size: 6, space: 6 } }, children: [run('AKS / CHECKLIST', { color: blue, size: 17, bold: true }), run(`    ${release.edition} field guide`, { color: '536780', size: 17 })] })] }) },
       footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [run('COMMUNITY GUIDANCE  /  ', { color: '536780', size: 16 }), new TextRun({ children: [PageNumber.CURRENT], color: blue, size: 16 }), run(' of ', { size: 16 }), new TextRun({ children: [PageNumber.TOTAL_PAGES], size: 16 })] })] }) },
       children: body
     }
@@ -136,7 +136,7 @@ try {
     path: fromRoot('output', 'AKS-Checklist.pdf'), format: 'A4', preferCSSPageSize: true,
     printBackground: true, displayHeaderFooter: true,
     headerTemplate: '<span></span>',
-    footerTemplate: `<div style="width:100%;margin:0 16mm;font-family:Arial,sans-serif;font-size:8px;color:#536780;display:flex;justify-content:space-between"><span>THE AKS CHECKLIST / ${catalog.edition}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+    footerTemplate: `<div style="width:100%;margin:0 16mm;font-family:Arial,sans-serif;font-size:8px;color:#536780;display:flex;justify-content:space-between"><span>THE AKS CHECKLIST / ${release.edition}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     margin: { top: '18mm', bottom: '20mm', left: '16mm', right: '16mm' },
     tagged: true, outline: true
   });
